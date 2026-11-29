@@ -15,6 +15,17 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+---
+
+## v2.12.0 — 2026-11-29
+
+Version mineure : `WEB14` précisée (bouton « ↺ ») ; aucun identifiant n'est renommé ni
+retiré. L'outil de vérification monte à
+[`v0.12.0`](https://github.com/ocourses/ocots-lint/releases/tag/v0.12.0) : `C5` lit
+`\externaldocument` (un document compagnon comme les Compléments n'a plus ses labels
+signalés « jamais cités »). Un cours qui monte de v2.11.0 à v2.12.0 peut voir **apparaître**
+des trouvailles `TD8`, `TD3`, `EX3` et `SL8`.
+
 - `ocots-lint` passe à
   [`v0.12.0`](https://github.com/ocourses/ocots-lint/releases/tag/v0.12.0) :
   C5 lit `\externaldocument` (labels d'un document compagnon, comme les
