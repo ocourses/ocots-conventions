@@ -15,6 +15,14 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+- `ocots-lint` passe à
+  [`v0.12.0`](https://github.com/ocourses/ocots-lint/releases/tag/v0.12.0) :
+  C5 lit `\externaldocument` (labels d'un document compagnon, comme les
+  Compléments cités depuis le poly) ; quatre vérificateurs s'ajoutent (`TD8`,
+  `TD3`, `EX3`, `SL8`) ; `extraire --exercices`, `couverture --support exam`
+  et le support d'un fichier complètent l'outillage. Une montée depuis v0.11.0
+  peut **faire apparaître** des trouvailles de `TD8`, `TD3`, `EX3` et `SL8`
+  (voir leurs entrées).
 - **`WEB14`** précisée : une remise aux valeurs de départ s'écrit « ↺ » (nom
   accessible et infobulle, confirmation si la mémoire du navigateur est
   effacée) ; relancer une simulation garde un libellé texte. Aucun
