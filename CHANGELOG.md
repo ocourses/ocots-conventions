@@ -15,6 +15,10 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+### Ajouté
+
+- **Licence** : MIT ([`LICENSE`](LICENSE)).
+
 ---
 
 ## v2.12.0 — 2026-11-29
