@@ -228,3 +228,7 @@ adaptées aux noms d'environnements `ocots` sur
 (`reports/poly-relecture-2026/06-regles-style-relecture.md`). Ce dépôt met fin à
 la duplication : les règles vivent ici, les cours n'en gardent que les
 adaptations.
+
+## Licence
+
+[MIT](LICENSE).
