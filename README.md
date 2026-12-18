@@ -93,7 +93,7 @@ Trois relais, depuis la racine du cours :
 ./conventions/bin/ocots-lint  # toutes les commandes d'ocots-lint
 ```
 
-L'outil est [`ocots-lint`](https://github.com/ocourses/ocots-lint) : il y est
+L'outil est [`ocots-lint`](https://github.com/ocourses/lint) : il y est
 développé, testé et publié, et **son README est la seule documentation** de
 ses commandes, options, garanties et limites connues. Chaque version des
 conventions épingle, dans `bin/ocots-lint` seulement, la version
