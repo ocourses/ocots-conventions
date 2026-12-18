@@ -1,21 +1,30 @@
 name: Release
 
-# Un tag vX.Y.Z poussé crée la release GitHub, avec pour notes la section
-# « ## vX.Y.Z » du CHANGELOG. Échoue si la section manque.
+# Fusionner la PR qui transforme « ## Non publié » du CHANGELOG en
+# « ## vX.Y.Z — AAAA-MM-JJ » publie la version : l'action commune
+# ocots/agent-rules/actions/release pose le tag vX.Y.Z sur le commit de main qui a
+# ajouté cette section (le merge de la PR de version) et crée la release GitHub,
+# avec la section pour notes. Rien à faire sinon ; une relance après un échec fait
+# ce qui reste, jamais deux fois. Aucun tag à la main.
 
 on:
   push:
-    tags: ["v*.*.*"]
+    branches: [main]
+    paths: [CHANGELOG.md]
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: .github/scripts/notes-de-version "$GITHUB_REF_NAME" > notes.md
-      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
-        env:
-          GH_TOKEN: ${{ github.token }}
+        with:
+          fetch-depth: 0
+      - uses: ocots/agent-rules/actions/release@v0.2.0
