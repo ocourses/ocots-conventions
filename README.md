@@ -29,7 +29,7 @@ chacun** — les conventions citent des macros du template (`\keyword`,
    **À lire dans tous les cas.**
 2. Le fichier du support sur lequel on travaille :
    - **[`poly.md`](poly.md)** — polycopié (`P1`–`P14`)
-   - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL11`)
+   - **[`slides.md`](slides.md)** — transparents (`SL1`–`SL16`)
    - **[`td.md`](td.md)** — TD et corrigés
    - **[`exam.md`](exam.md)** — sujets d'examen
    - **[`site.md`](site.md)** — sites web des cours (`WEB1`–`WEB20`), construits sur
@@ -213,7 +213,7 @@ notations, ses briques propres et l'ordre de son catalogue.
 | `poly.md` | `P1`–`P14` — toutes relues avec l’auteur, éprouvées sur deux cours |
 | `methode.md` | v1 |
 | `td.md` | `TD1`–`TD9` — toutes relues avec l’auteur |
-| `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur |
+| `slides.md` | `SL1`–`SL11` — toutes relues avec l’auteur ; `SL12`–`SL16` et les variantes de `SL2`, `SL5`, `SL10` proposées (venues de `controle-optimal`) |
 | `exam.md` | `EX1`–`EX7` — toutes relues avec l’auteur |
 | `site.md` | `WEB1`–`WEB20` — tirées des trois `site/CONVENTIONS.md`, à relire avec l’auteur |
 | `template.md` | historique de 7 chantiers — **tous appliqués** au template |
