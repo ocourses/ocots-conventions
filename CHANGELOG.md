@@ -17,6 +17,8 @@ git -C conventions describe --tags --always
 
 ### Modifié
 
+- **Publication d'une version** : fusionner la PR de version suffit ; le workflow `release.yml` appelle l'action commune `ocots/agent-rules/actions/release@v0.2.0`, qui pose le tag sur le commit de merge et crée la release. Plus de tag poussé à la main. La copie de `notes-de-version` est retirée : elle avait divergé des autres (elle prenait la section `v1.2.1-rc.1` pour `v1.2.1`).
+
 - **Socle des sites** : `ocots-site` s'appelle désormais `ocourses/site-kit` ; `site.md` et le README suivent (ocots/agent-rules#2).
 
 - **Relais** : `bin/ocots-lint` va chercher l'outil à sa nouvelle adresse, `git+https://github.com/ocourses/lint` (l'ancienne redirige) ; le README suit (ocots/agent-rules#2).
