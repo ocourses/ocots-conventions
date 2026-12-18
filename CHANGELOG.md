@@ -25,6 +25,7 @@ git -C conventions describe --tags --always
 
 ### Ajouté
 
+- **Transparents qui choisissent** (`slides.md`), venus du guide des transparents de `controle-optimal`, proposés à la relecture. Un tableau en tête oppose les deux façons de faire (reprendre le poly, choisir). Variantes de `SL2` (boîtes non numérotées, titrées), `SL5` (preuve courte, idée ou renvoi) et `SL10` (au plus deux temps de manipulation par chapitre). Nouvelles règles `SL12` (un discours, pas un déroulé), `SL13` (un titre qui dit ce qu'il faut retenir), `SL14` (ouverture et « À savoir faire »), `SL15` (questions éclair), `SL16` (le bonus est signalé). Aucun identifiant existant ne change.
 - **Licence** : MIT ([`LICENSE`](LICENSE)).
 
 ---

@@ -5,8 +5,25 @@
 Support `beamer` + `\usepackage{ocots}` (le support est déduit de la classe).
 Prérequis : [`communes.md`](communes.md).
 
-> **État.** `SL1`–`SL10` sont toutes relues avec l'auteur et éprouvées sur
-> `mesure-integration`.
+> **État.** `SL1`–`SL11` sont toutes relues avec l'auteur et éprouvées sur
+> `mesure-integration`. `SL12`–`SL16`, et les variantes de `SL2`, `SL5` et
+> `SL10`, sont **proposées** : elles viennent du guide des transparents de
+> `controle-optimal`, où elles sont appliquées, et restent à relire avec
+> l'auteur.
+
+### Deux façons de faire des transparents
+
+Un cours choisit l'une des deux, une fois pour toutes, et le dit dans son guide :
+
+| | **Les transparents reprennent le poly** | **Les transparents choisissent** |
+|---|---|---|
+| Exemple | `mesure-integration` | `controle-optimal` |
+| Contenu | tous les résultats, dans l'ordre du poly | ce qui porte le discours ([SL12](#sl12--un-discours-pas-un-déroulé)) |
+| Numérotation | celle du poly ([SL2](#sl2--viser-une-numérotation-identique-au-polycopié)) | boîtes non numérotées, titrées ([SL2](#variante--boîtes-non-numérotées)) |
+| Preuves | complètes, fractionnées s'il le faut ([SL5](#sl5--preuves-en-transparent--un-choix-de-cours-une-seule-bonne-façon)) | courte, idée ou renvoi ([SL5](#variante--courte-idée-ou-renvoi)) |
+| Manipulation | une par section ([SL10](#sl10--un-temps-de-manipulation-par-section)) | au plus deux par chapitre ([SL10](#variante--au-plus-deux-par-chapitre)) |
+
+Les règles sans variante valent pour les deux.
 
 Identifiants : `SL1`, `SL2`, … (voir [`README.md`](README.md#citer-une-règle--épingler-la-version)).
 
@@ -51,6 +68,23 @@ découpage de sections différent**.
 Quand l'écart apparaît, c'est le signe qu'une notion manque au poly — et
 [SL1](#sl1--le-polycopié-est-la-référence-dans-un-seul-sens) dit dans quel sens
 le combler.
+
+### Variante : boîtes non numérotées
+
+Quand les transparents **choisissent**, ils sautent des résultats et suivent
+leur propre découpage : une numérotation propre aux transparents différerait
+de celle du poly et induirait en erreur. On n'en met donc **aucune** :
+
+- les boîtes sont **non numérotées** (`theorem*`, `definition*`…) et portent
+  un **titre** (« Règle des multiplicateurs ») ;
+- seul le **numéro de chapitre** est celui du poly ;
+- on renvoie au poly **par le titre** du résultat, pas par son numéro.
+
+[SL1](#sl1--le-polycopié-est-la-référence-dans-un-seul-sens) reste entière
+pour le fond, avec une liberté : un énoncé peut être une **version simplifiée**
+de celui du poly (cas particulier, hypothèses renforcées), pourvu qu'il soit
+vrai. Les diapositives sur le cours lui-même (attendus, organisation,
+évaluation) n'ont pas d'équivalent dans le poly.
 
 ## SL3 — Une idée par diapositive
 
@@ -131,6 +165,22 @@ particulier de [SL3](#sl3--une-idée-par-diapositive) appliqué à la preuve.
 utilisent `proofbegin`/`proofmiddle`/`proofend`. Cohérent avec le choix du
 cours — preuves gardées en entier, réparties sur autant de diapositives que
 nécessaire plutôt que raccourcies.
+
+### Variante : courte, idée ou renvoi
+
+Quand les transparents **choisissent**, chaque preuve reçoit l'un de trois
+traitements :
+
+- **courte et éclairante** : elle est donnée (quelques lignes) ;
+- **longue** : elle est remplacée par son **idée**, ou une version
+  synthétique (ingrédients, schéma, figure) ;
+- **sans apport** pour la compréhension : elle est **sautée**, avec un renvoi
+  (« Preuve : voir le polycopié »).
+
+On ne fractionne pas une preuve sur plusieurs diapositives, sauf si elle est
+signalée en bonus ([SL16](#sl16--le-bonus-est-signalé)). Dire **de quoi la
+preuve a besoin** (« repose sur l'application ouverte ») est souvent plus utile
+que la preuve elle-même ([SL12](#sl12--un-discours-pas-un-déroulé)).
 
 ## SL6 — `\pause` : progression, pas décoration
 
@@ -257,6 +307,17 @@ l'étudiant n'a plus rien à chercher en séance. C'est ce qui se perd le plus
 facilement lors d'une réécriture des transparents — la relecture vérifie qu'il
 en reste au moins un par section.
 
+### Variante : au plus deux par chapitre
+
+Quand les transparents **choisissent** et que l'évaluation porte sur les
+exercices plutôt que sur les preuves, les temps de manipulation sont **au plus
+deux par chapitre**. Ils portent sur un **geste attendu**, donc un calcul
+(écrire une équation, un gradient, lire un énoncé), plutôt que sur une preuve.
+On les prend parmi les exercices du poly, ils tiennent en quelques minutes, et
+la mise en scène ne change pas : l'invite seule, puis la réponse après
+`\pause`. Les questions éclair ([SL15](#sl15--questions-éclair-à-main-levée))
+s'y ajoutent.
+
 ## SL11 — `\emphB` marque une hypothèse à ne pas oublier
 
 Dans le texte d'une diapositive, `\emphB{…}` sert à attirer l'attention sur
@@ -275,3 +336,73 @@ signaux différents, et le renforcement visuel n'est pas nécessaire.
 
 Le sens d'un `\emphB` relève de la relecture ; le gras imbriqué se vérifie :
 `grep -rn '\\emphB{\\textbf' --include='*.tex' .`
+
+## SL12 — Un discours, pas un déroulé
+
+Quand les transparents **choisissent**, ils **racontent comment on arrive aux
+résultats importants** ; ils ne déroulent pas le poly. Pour une notion ou un
+résultat central, l'ordre type est :
+
+1. **un exemple traité à la main**, qui montre la situation, une limite ou un
+   besoin ;
+2. **l'énoncé**, hypothèses comprises ([SL11](#sl11--emphb-marque-une-hypothèse-à-ne-pas-oublier)),
+   éventuellement simplifié ([SL2](#variante--boîtes-non-numérotées)) ;
+3. **de quoi la preuve a besoin**, sans forcément la suivre
+   ([SL5](#variante--courte-idée-ou-renvoi)) ;
+4. **le résultat au travail** sur un exemple, et quand c'est éclairant, ce qui
+   se passe quand **une hypothèse fait défaut** (un ou deux cas, pas tous) ;
+5. **généraliser pas à pas**, chaque étape disant ce qu'elle ajoute ;
+6. **les liens** avec d'autres domaines : c'est le moment où l'on « montre des
+   choses », ils ont leur place même sans résultat à retenir.
+
+On ne montre **pas** tous les résultats ni tous les exemples : un résultat du
+poly peut être sauté, cité d'une phrase ou ramené à un exemple. La boussole
+est la liste des **objectifs** du cours (ce que l'on attend des étudiants),
+écrite dans son guide : une diapositive qui n'en sert aucun n'a pas sa place.
+
+Un **fil rouge** porte souvent le discours : un exemple qui revient d'une
+section à l'autre, le titre portant son nom (« Deux variables réelles,
+suite »).
+
+## SL13 — Un titre qui dit ce qu'il faut retenir
+
+Le titre d'une diapositive de contenu est **une phrase qui dit ce qu'il faut
+en retenir** : « Le multiplicateur devient une fonction du temps » plutôt que
+« Une loi de commande ». La suite des titres d'un chapitre raconte alors son
+discours ; **on la relit seule** pour le vérifier.
+
+Les ouvertures, sommaires et diapositives d'organisation gardent un titre de
+thème.
+
+La suite des titres se mesure, la relecture juge :
+`grep -n '\\begin{slide}' slides/*.tex`.
+
+## SL14 — Ouverture et « À savoir faire »
+
+Un chapitre s'**ouvre** sur une diapositive sans titre qui dit, en une phrase
+et une formule, ce qu'il apporte, puis sur le sommaire.
+
+Il se **clôt** sur « **À savoir faire** » : la liste des **gestes attendus**
+(« écrire l'équation adjointe d'un problème discret »), chacun renvoyant aux
+exercices du poly qui le font travailler, **par leur intitulé** (pas par leur
+numéro, qui peut changer). C'est ce qui dit aux étudiants sur quoi ils seront
+évalués.
+
+## SL15 — Questions éclair, à main levée
+
+Une **question éclair** est une question à choix, posée en trente secondes
+(« ce problème est-il de Mayer ? », « que vaut $p_N$ ? »), à main levée. Au plus
+**trois ou quatre par chapitre**, en plus des temps de manipulation
+([SL10](#sl10--un-temps-de-manipulation-par-section)). Elles préparent la
+partie à choix multiples d'un examen.
+
+Même mise en scène que l'invite : la question et les choix, puis la réponse
+après `\pause`.
+
+## SL16 — Le bonus est signalé
+
+Ce qui va **au-delà de l'attendu** (un lien, une preuve plus longue, un
+résultat d'ouverture) peut être montré, mais il est **signalé comme bonus**
+dans le titre ou le sourcil. Les étudiants savent que ce n'est pas exigé, et
+l'enseignant sait quelles diapositives sauter quand le temps manque.
+
