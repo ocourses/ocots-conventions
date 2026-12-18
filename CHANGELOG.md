@@ -17,6 +17,8 @@ git -C conventions describe --tags --always
 
 ### Modifié
 
+- **Socle des sites** : `ocots-site` s'appelle désormais `ocourses/site-kit` ; `site.md` et le README suivent (ocots/agent-rules#2).
+
 - **Relais** : `bin/ocots-lint` va chercher l'outil à sa nouvelle adresse, `git+https://github.com/ocourses/lint` (l'ancienne redirige) ; le README suit (ocots/agent-rules#2).
 
 - **Nom** : le dépôt s'appelle désormais `ocourses/conventions` (c'était `ocourses/ocots-conventions` ; l'ancienne adresse redirige). Le README donne la nouvelle adresse, en HTTPS, et la trace d'une passe s'écrit `Conventions : ocourses/conventions vX.Y.Z`. Les règles et leurs identifiants ne changent pas (ocots/agent-rules#2).

@@ -5,7 +5,7 @@
 Les pages interactives d'un cours (`site/`) : l'accueil, les pages
 d'illustration, et les pages propres au cours (le simulateur d'automatique). Le
 site est construit sur le socle
-[`ocots-site`](https://github.com/ocourses/ocots-site), monté en sous-module
+[`site-kit`](https://github.com/ocourses/site-kit), monté en sous-module
 dans `site/socle/` : gabarits, feuilles de style, briques et tests communs.
 
 Prérequis : [`communes.md`](communes.md), pour la langue
@@ -15,7 +15,7 @@ propres au LaTeX (macros, labels, listes) ne s'appliquent pas ici.
 
 Identifiants : `WEB1`, `WEB2`, … (voir [`README.md`](README.md#citer-une-règle--épingler-la-version)).
 
-**Version du socle.** Ces règles décrivent `ocots-site` **v0.1.0** et
+**Version du socle.** Ces règles décrivent `site-kit` **v0.1.0** et
 au-delà. Un cours cite la version des conventions **et** celle du socle
 (`git -C site/socle describe --tags`) : une règle qui nomme une brique
 (`champ()`, `verifieCours`) s'entend dans cette version du socle.

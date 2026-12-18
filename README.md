@@ -13,7 +13,7 @@ dit comment on le **compose**.
 | `ocourses/conventions` (ici) | quel texte autour, dans quel ordre, avec quelles notations ? |
 | `ocots-lint` | quelles règles LaTeX sont vérifiées mécaniquement, et avec quelle garantie ? |
 | `ocots-publication` | comment publier les supports vers le dépôt étudiant ? |
-| `ocots-site` | comment construire, tester et déployer le site web interactif d'un cours ? |
+| `site-kit` | comment construire, tester et déployer le site web interactif d'un cours ? |
 
 Le template et les conventions couvrent les **mêmes quatre supports** LaTeX.
 Un cours les monte tous les deux en sous-module et **épingle une version de
@@ -33,7 +33,7 @@ chacun** — les conventions citent des macros du template (`\keyword`,
    - **[`td.md`](td.md)** — TD et corrigés
    - **[`exam.md`](exam.md)** — sujets d'examen
    - **[`site.md`](site.md)** — sites web des cours (`WEB1`–`WEB20`), construits sur
-     `ocots-site` ; seules la langue et les notations de `communes.md` s'y appliquent
+     `site-kit` ; seules la langue et les notations de `communes.md` s'y appliquent
 3. **[`methode.md`](methode.md)** — comment se déroule une passe de relecture :
    salves, périmètre, compilation, PR, format du rapport.
 
