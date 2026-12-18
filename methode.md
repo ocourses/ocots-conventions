@@ -113,7 +113,7 @@ reports/<nom-de-la-passe>/
   règle n'est plus interprétable dans quelques mois :
 
   ```text
-  Conventions : ocots-conventions v1.0.0 (commit 1a2b3c4)
+  Conventions : ocourses/conventions v1.0.0 (commit 1a2b3c4)
   ```
 
   ```bash
