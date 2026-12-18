@@ -1,6 +1,6 @@
 <!-- LTeX: language=fr-FR -->
 
-# `ocots-conventions` — conventions de rédaction des cours
+# `ocourses/conventions` — conventions de rédaction des cours
 
 Comment on **rédige** un support de cours — polycopié, transparents, TD, sujet
 d'examen. C'est le pendant de
@@ -10,7 +10,7 @@ dit comment on le **compose**.
 | Dépôt | Question à laquelle il répond |
 |---|---|
 | `ocots-latex-template` | quelle commande, quel environnement, quel rendu ? |
-| `ocots-conventions` (ici) | quel texte autour, dans quel ordre, avec quelles notations ? |
+| `ocourses/conventions` (ici) | quel texte autour, dans quel ordre, avec quelles notations ? |
 | `ocots-lint` | quelles règles LaTeX sont vérifiées mécaniquement, et avec quelle garantie ? |
 | `ocots-publication` | comment publier les supports vers le dépôt étudiant ? |
 | `ocots-site` | comment construire, tester et déployer le site web interactif d'un cours ? |
@@ -54,7 +54,7 @@ Le fil conducteur, si on ne devait retenir qu'une phrase :
 ## Installation dans un cours
 
 ```bash
-git submodule add git@github.com:ocourses/ocots-conventions.git conventions
+git submodule add https://github.com/ocourses/conventions conventions
 git commit -m "chore: ajoute le sous-module conventions"
 ```
 
@@ -62,7 +62,7 @@ Le dépôt de cours obtient alors la paire :
 
 ```text
 template/       ← comment ça se compose   (ocots-latex-template)
-conventions/    ← comment ça se rédige    (ocots-conventions)
+conventions/    ← comment ça se rédige    (ocourses/conventions)
 ```
 
 **Rien à configurer** : pas de `TEXINPUTS`, pas d'impact sur `latexmk` ni sur
@@ -145,7 +145,7 @@ Le fichier de suivi (`reports/<passe>/00-suivi.md`, ou le fichier de run d'un
 agent) porte, en tête :
 
 ```text
-Conventions : ocots-conventions v2.1.0 (commit 1a2b3c4)
+Conventions : ocourses/conventions v2.1.0 (commit 1a2b3c4)
 ```
 
 ```bash

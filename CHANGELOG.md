@@ -15,6 +15,10 @@ git -C conventions describe --tags --always
 
 ## Non publié
 
+### Modifié
+
+- **Nom** : le dépôt s'appelle désormais `ocourses/conventions` (c'était `ocourses/ocots-conventions` ; l'ancienne adresse redirige). Le README donne la nouvelle adresse, en HTTPS, et la trace d'une passe s'écrit `Conventions : ocourses/conventions vX.Y.Z`. Les règles et leurs identifiants ne changent pas (ocots/agent-rules#2).
+
 ### Ajouté
 
 - **Licence** : MIT ([`LICENSE`](LICENSE)).
