@@ -14,6 +14,7 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RE_TITRE = re.compile(r"^#{1,6}\s+(.*)$")
 RE_LIEN = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+RE_CLOTURE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 
 
 def ancre(titre):
@@ -26,18 +27,49 @@ def ancre(titre):
     return titre.replace(" ", "-")
 
 
+def hors_code(lignes):
+    """Les lignes hors des blocs de code délimités par ``` ou ~~~ ; les autres
+    deviennent vides (les numéros de ligne restent justes)."""
+    clotures, gardees = None, []
+    for ligne in lignes:
+        m = RE_CLOTURE.match(ligne)
+        if clotures is None and m:
+            clotures = m.group(1)
+            gardees.append("")
+        elif clotures is not None:
+            if ligne.strip().startswith(clotures) and not ligne.strip(clotures[0]).strip():
+                clotures = None
+            gardees.append("")
+        else:
+            gardees.append(ligne)
+    return gardees
+
+
+def ancres(lignes):
+    """Les ancres des titres, comme GitHub : un titre répété reçoit -1, -2…"""
+    vues, trouvees = {}, set()
+    for ligne in hors_code(lignes):
+        m = RE_TITRE.match(ligne)
+        if not m:
+            continue
+        a = ancre(m.group(1))
+        n = vues.get(a, 0)
+        vues[a] = n + 1
+        trouvees.add(a if n == 0 else f"{a}-{n}")
+    return trouvees
+
+
 def main():
     fichiers = sorted(f for f in os.listdir(RACINE) if f.endswith(".md"))
-    ancres = {}
+    textes = {}
     for f in fichiers:
         with open(os.path.join(RACINE, f), encoding="utf-8") as fh:
-            ancres[f] = {ancre(m.group(1))
-                         for m in (RE_TITRE.match(l) for l in fh) if m}
+            textes[f] = fh.read().split("\n")
+    toutes = {f: ancres(lignes) for f, lignes in textes.items()}
 
     morts = 0
     for f in fichiers:
-        with open(os.path.join(RACINE, f), encoding="utf-8") as fh:
-            contenu = fh.read()
+        contenu = "\n".join(hors_code(textes[f]))
         for m in RE_LIEN.finditer(contenu):
             cible = m.group(1)
             if cible.startswith(("http", "mailto", "#!")):
@@ -48,7 +80,7 @@ def main():
             if not os.path.exists(os.path.join(RACINE, fichier)):
                 print(f"{f}:{ligne}: fichier absent -> {cible}")
                 morts += 1
-            elif anc and anc not in ancres.get(fichier, set()):
+            elif anc and anc not in toutes.get(fichier, set()):
                 print(f"{f}:{ligne}: ancre morte -> {cible}")
                 morts += 1
 
