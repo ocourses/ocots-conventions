@@ -27,6 +27,12 @@ git -C conventions describe --tags --always
 
 - **Licence** : MIT ([`LICENSE`](LICENSE)).
 
+- **Tests de `bin/liens`** (`tests/`), lancés par le workflow Liens.
+
+### Corrigé
+
+- **`bin/liens`** calcule les ancres comme GitHub dans deux cas qu'il manquait : un titre répété reçoit `-1`, `-2`… (un lien vers le second « Le corpus » passait pour mort), et les lignes d'un bloc de code ne sont ni des titres (un `# commentaire` bash créait une ancre que GitHub n'a pas) ni des liens à vérifier.
+
 ---
 
 ## v2.12.0 — 2026-11-29

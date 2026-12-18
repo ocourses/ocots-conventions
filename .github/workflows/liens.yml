@@ -14,3 +14,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bin/liens
+      - run: python3 -m unittest discover -s tests -v
